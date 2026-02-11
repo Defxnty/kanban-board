@@ -1,0 +1,435 @@
+/* Стили канбан-доски в стиле Miro */
+
+/* Фон с точками в стиле Miro */
+.kanban-board {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  background-image: radial-gradient(circle, #d0d0d0 1px, transparent 1px);
+  background-size: 20px 20px;
+  position: relative;
+}
+
+/* Курсор-указатель для всех кнопок */
+button {
+  cursor: pointer;
+}
+
+/* Шапка доски */
+.kanban-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* Столбец */
+.column {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.column:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Заголовок столбца */
+.column-header {
+  border-radius: 16px 16px 0 0;
+  padding: 14px 16px;
+}
+
+/* Карточка задачи */
+.task-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  cursor: grab;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  user-select: none;
+}
+
+.task-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Карточка при перетаскивании */
+.task-card.dragging {
+  opacity: 0.5;
+  transform: rotate(3deg);
+}
+
+/* Зона сброса */
+.drop-zone {
+  transition: all 0.2s ease;
+  min-height: 80px;
+}
+
+/* Зона сброса при наведении перетаскиваемого элемента */
+.drop-zone.drag-over {
+  background: rgba(79, 70, 229, 0.08);
+  border: 2px dashed #4f46e5;
+  border-radius: 12px;
+}
+
+/* Индикаторы приоритета */
+.priority-low {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.priority-medium {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.priority-high {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Кнопка добавления столбца в шапке — фиолетовый градиент */
+.add-column-header-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  transition: all 0.3s ease;
+}
+
+.add-column-header-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+}
+
+/* Кнопка добавления задачи в столбце — синяя */
+.add-task-column-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  transition: all 0.3s ease;
+}
+
+.add-task-column-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Кнопка добавления столбца (справа от всех столбцов) */
+.add-column-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  min-height: 200px;
+}
+
+.add-column-btn:hover {
+  border-color: #4f46e5;
+  background: rgba(79, 70, 229, 0.05);
+}
+
+/* Затемнённый фон модального окна */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Содержимое модального окна */
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  animation: modalSlideIn 0.3s ease;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 28rem;
+  margin: auto;
+}
+
+/* Анимация появления модального окна */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Поле ввода */
+.input-field {
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+/* Поле ввода в фокусе */
+.input-field:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  outline: none;
+}
+
+/* Кнопка удаления (появляется при наведении) */
+.delete-btn {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.task-card:hover .delete-btn,
+.column-header:hover .delete-btn {
+  opacity: 1;
+}
+
+/* Стили контекстного меню */
+.context-menu {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 6px;
+  min-width: 160px;
+  animation: contextMenuFadeIn 0.15s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Анимация появления контекстного меню */
+@keyframes contextMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Пункт контекстного меню */
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.context-menu-item:hover {
+  background: #f3f4f6;
+}
+
+/* Пункт контекстного меню — красный (удалить) */
+.context-menu-item.text-red-500 {
+  color: #ef4444;
+}
+
+.context-menu-item.text-red-500:hover {
+  background: #fef2f2;
+}
+
+/* Стили палитры цветов */
+.color-option {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.color-option:hover {
+  transform: scale(1.15);
+}
+
+/* Выбранный цвет */
+.color-option.selected {
+  border-color: #1f2937;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px currentColor;
+}
+
+/* Полоса прокрутки списка задач */
+.tasks-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tasks-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Горизонтальная полоса прокрутки доски */
+.board-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.board-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.board-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Контейнер кнопок — на всю ширину */
+.btn-container {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Кнопка «Отмена» */
+.btn-cancel {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  background-color: #E5E7EB;
+  color: #374151;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+/* Кнопка «Отмена» при наведении — становится красной */
+.btn-cancel:hover {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+/* Кнопка «Готово» — индиго */
+.btn-submit {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  background-color: #4F46E5;
+  color: white;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #4338CA;
+}
+
+/* Кнопка «Удалить» — красная */
+.btn-delete {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  background-color: #EF4444;
+  color: white;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background-color: #DC2626;
+}
+
+/* Мобильные стили */
+@media (max-width: 768px) {
+  .kanban-board {
+    background-size: 15px 15px;
+  }
+
+  .kanban-header {
+    padding: 12px 16px;
+  }
+
+  .kanban-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .column {
+    min-width: 280px;
+    max-width: 280px;
+  }
+
+  .column-header {
+    padding: 12px 14px;
+  }
+
+  .task-card {
+    padding: 12px;
+  }
+
+  .modal-content {
+    margin: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+
+  .context-menu {
+    min-width: 140px;
+  }
+
+  .context-menu-item {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 480px) {
+  .column {
+    min-width: 260px;
+    max-width: 260px;
+  }
+
+  .kanban-header .header-stats {
+    display: none;
+  }
+}
+
+/* Адаптивная ширина столбцов для больших экранов */
+@media (min-width: 1400px) {
+  .column {
+    min-width: 320px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .column {
+    min-width: 350px;
+  }
+}
